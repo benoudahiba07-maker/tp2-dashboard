@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tableau de bord</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
+</head>
+<body class="page">
+  <header class="header">
+    <h1 class="header__titre">Suivi des étudiants</h1>
+    <a class="btn" href="login.html">Déconnexion</a>
+  </header>
+
+  <nav class="menu" aria-label="Navigation principale">
+    <ul class="menu__liste">
+      <li><a class="menu__lien" href="#stats">Statistiques</a></li>
+      <li><a class="menu__lien" href="#graphiques">Graphiques</a></li>
+      <li><a class="menu__lien" href="#inscriptions">Inscriptions</a></li>
+    </ul>
+  </nav>
+
+  <main class="contenu">
+    <section id="stats" class="cards" aria-label="Statistiques">
+      <article class="card"><p class="card__label">Étudiants</p><p class="card__valeur">124</p></article>
+      <article class="card"><p class="card__label">Présence</p><p class="card__valeur">92 %</p></article>
+      <article class="card"><p class="card__label">Moyenne</p><p class="card__valeur">13,4</p></article>
+      <article class="card"><p class="card__label">TP rendus</p><p class="card__valeur">87 %</p></article>
+    </section>
+
+    <section id="graphiques" class="graphiques" aria-label="Graphiques">
+      <div class="graphique">
+        <canvas id="graph-inscriptions" role="img" aria-label="Inscriptions par mois"></canvas>
+      </div>
+      <div class="graphique">
+        <canvas id="graph-filieres" role="img" aria-label="Répartition par filière"></canvas>
+      </div>
+    </section>
+
+    <section id="inscriptions" aria-labelledby="titre-inscr">
+      <h2 id="titre-inscr">Dernières inscriptions</h2>
+      <div class="tableau">
+        <table class="table">
+          <caption>Les 5 dernières inscriptions</caption>
+          <thead>
+            <tr><th scope="col">Nom</th><th scope="col">Filière</th><th scope="col">Date</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Sara Alami</td><td>Développement</td><td>28/11/2026</td></tr>
+            <tr><td>Youssef Benani</td><td>Design</td><td>27/11/2026</td></tr>
+            <tr><td>Imane Idrissi</td><td>Marketing</td><td>25/11/2026</td></tr>
+            <tr><td>Omar Tahiri</td><td>Data</td><td>24/11/2026</td></tr>
+            <tr><td>Hajar Mansouri</td><td>Développement</td><td>22/11/2026</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

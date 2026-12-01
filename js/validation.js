@@ -3,8 +3,10 @@ function verifier(champ, message) {
   champ.setAttribute("aria-invalid", message ? "true" : "false");
   return message === "";
 }
+
 const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const get = (id) => document.querySelector("#" + id);
+
 function testerNom() {
   const c = get("nom");
   return verifier(c, c.value.trim().length >= 2 ? "" : "Le nom doit contenir au moins 2 caractères");
@@ -32,5 +34,6 @@ function brancher(selecteur, tests) {
     if (resultats.every(Boolean)) window.location.href = "dashboard.html";
   });
 }
+
 brancher("#connexion", [testerEmail, testerMdp]);
 brancher("#inscription", [testerNom, testerEmail, testerMdp, testerConfirmation]);
